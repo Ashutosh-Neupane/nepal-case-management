@@ -75,7 +75,7 @@ The rules run on every account touched by an upload, over a 30-day window. A rul
 ## Architecture
 
 ```
-frontend/  React 18 · TypeScript · Vite · Tailwind · TanStack Query · Recharts
+frontend/  React 19 · TypeScript · Vite · Tailwind · TanStack Query · Recharts
    │  REST + JWT
 backend/   NestJS 11 · TypeScript · Prisma · PostgreSQL
    ├─ auth        email + password, JWT, role guard that re-reads the user on every request
@@ -89,13 +89,13 @@ backend/   NestJS 11 · TypeScript · Prisma · PostgreSQL
 
 ## Running locally
 
-Requirements: Node.js 20 and PostgreSQL 13 or newer.
+Requirements: Node.js 24 and PostgreSQL 13 or newer.
 
 ```bash
 # 1. Backend
 cd backend
 cp .env.example .env       # set DATABASE_URL and JWT_SECRET
-npm install
+npm install                # also generates the Prisma client
 npm run db:migrate
 npm run db:seed            # demo institutions, staff, 46 transactions, 35 alerts, 5 cases
 npm run dev                # http://localhost:4000/api

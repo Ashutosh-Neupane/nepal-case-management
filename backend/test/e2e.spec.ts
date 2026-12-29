@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient, Role } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 import { execSync } from 'child_process';
@@ -23,7 +24,7 @@ describe('case management API (end to end)', () => {
   beforeAll(async () => {
     if (!/test/i.test(new URL(DATABASE_URL).pathname)) throw new Error('Run the end-to-end tests against a database whose name contains "test".');
     execSync('npx prisma migrate deploy', { env: { ...process.env, DATABASE_URL }, stdio: 'ignore' });
-    prisma = new PrismaClient({ datasources: { db: { url: DATABASE_URL } } });
+    prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: DATABASE_URL }) });
     const tables = await prisma.$queryRaw<{ tablename: string }[]>`
       SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;
     await prisma.$executeRawUnsafe(`TRUNCATE ${tables.map((t) => `"${t.tablename}"`).join(', ')} CASCADE`);

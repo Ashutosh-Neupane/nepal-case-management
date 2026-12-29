@@ -4,6 +4,7 @@
   "private": true,
   "description": "Case management API for financial-crime investigations in Nepal.",
   "scripts": {
+    "postinstall": "prisma generate",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
     "dev": "ts-node src/main.ts",
@@ -21,28 +22,37 @@
     "testTimeout": 30000
   },
   "dependencies": {
-    "@nestjs/common": "^11.2.8",
-    "@nestjs/core": "^11.2.8",
+    "@nestjs/common": "^11.2.9",
+    "@nestjs/core": "^11.2.9",
     "@nestjs/jwt": "^11.0.2",
-    "@nestjs/platform-express": "^11.2.8",
-    "@prisma/client": "^6.19.3",
+    "@nestjs/platform-express": "^11.2.9",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
-    "class-validator": "^0.14.4",
-    "nepali-date-converter": "^3.4.0",
+    "class-validator": "^0.15.1",
+    "dotenv": "^18.0.10",
+    "nepali-date-converter": "^3.4.2",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/testing": "^11.2.8",
-    "@types/jest": "^29.5.14",
-    "@types/node": "^22.20.5",
-    "@types/supertest": "^6.0.3",
-    "jest": "^29.7.0",
-    "prisma": "^6.19.3",
-    "supertest": "^7.3.1",
+    "@nestjs/testing": "^11.2.9",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24",
+    "@types/supertest": "^7.2.1",
+    "jest": "~30.4.2",
+    "prisma": "^7.10.1",
+    "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "mysql2": "^3.24.7",
+    "effect": "^3.22.1"
   }
 }
