@@ -3,8 +3,10 @@
  * real reporting service so the detection rules raise the alerts, then a few cases are
  * worked through the workflow. Run on an empty, migrated database: npm run db:seed
  */
+import 'dotenv/config';
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { Agency, CaseStatus, Channel, Direction, EntityType, PrismaClient, Priority, Recommendation, Role, SubjectKind, Typology } from '@prisma/client';
 import * as bcrypt from 'bcryptjs';
 import { AlertsService, TriageDecision } from '../src/alerts/alerts.module';
@@ -15,7 +17,7 @@ import { ReportsService, SubjectDto } from '../src/detection/reports.module';
 
 const PASSWORD = process.env.DEMO_PASSWORD || 'Demo@2083';
 const LAKH = 100_000;
-const prisma = new PrismaClient();
+const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 const now = Date.now();
 const daysAgo = (d: number, hour = 11) => {
   const t = new Date(now - d * 86_400_000);

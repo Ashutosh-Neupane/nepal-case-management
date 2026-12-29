@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { AGENCY } from '@/lib/format';
@@ -32,7 +32,7 @@ export function CaseActions({ c }: { c: CaseDetail }) {
   const move = (to: CaseStatus, extra: Record<string, unknown> = {}) =>
     mutation.mutateAsync({ path: '/transition', body: { to, ...extra } }).then(() => setDialog(null));
 
-  const buttons: JSX.Element[] = [];
+  const buttons: ReactElement[] = [];
   if (c.status === 'OPEN' && !c.assignee && me.role === 'ANALYST') {
     buttons.push(<button key="take" className="btn-primary" disabled={mutation.isPending}
       onClick={() => mutation.mutate({ path: '', body: { assigneeId: me.id }, method: 'patch' })}>Take this case</button>);
